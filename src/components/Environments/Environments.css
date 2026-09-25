@@ -1,0 +1,133 @@
+.environments__grid {
+  margin-top: var(--space-lg);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.env-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  isolation: isolate;
+}
+
+.env-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-premium);
+}
+
+.env-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 15, 38, 0) 40%,
+    rgba(6, 15, 38, 0.86) 100%
+  );
+  transition: background var(--duration-base) var(--ease-premium);
+}
+
+.env-card__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.4rem 1.3rem;
+  transform: translateY(14px);
+  transition: transform var(--duration-base) var(--ease-premium);
+}
+
+.env-card__content h3 {
+  font-size: 1.2rem;
+  color: var(--color-white);
+  margin-bottom: 0.3rem;
+}
+
+.env-card__content p {
+  font-size: 0.85rem;
+  color: rgba(244, 242, 236, 0.78);
+  max-width: 26ch;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity var(--duration-base) var(--ease-premium);
+}
+
+.env-card__arrow {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--blue-950);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.85);
+  transition: opacity var(--duration-fast) var(--ease-premium),
+    transform var(--duration-fast) var(--ease-premium);
+}
+
+.env-card__arrow svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (hover: hover) {
+  .env-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .env-card:hover .env-card__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 15, 38, 0.06) 20%,
+      rgba(6, 15, 38, 0.92) 100%
+    );
+  }
+
+  .env-card:hover .env-card__content {
+    transform: translateY(0);
+  }
+
+  .env-card:hover .env-card__content p {
+    opacity: 1;
+    max-height: 4rem;
+    margin-top: 0.3rem;
+  }
+
+  .env-card:hover .env-card__arrow {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 1100px) {
+  .environments__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .environments__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .env-card__content p {
+    opacity: 1;
+    max-height: none;
+  }
+
+  .env-card__content {
+    transform: none;
+  }
+}

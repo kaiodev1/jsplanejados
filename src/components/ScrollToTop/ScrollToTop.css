@@ -1,0 +1,47 @@
+.scroll-top {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 1.75rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+  z-index: 80;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity var(--duration-fast) var(--ease-premium),
+    transform var(--duration-fast) var(--ease-premium),
+    visibility var(--duration-fast) var(--ease-premium),
+    border-color var(--duration-fast) var(--ease-premium);
+}
+
+.scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  border-color: var(--color-accent);
+}
+
+.scroll-top svg {
+  width: 19px;
+  height: 19px;
+}
+
+@media (max-width: 720px) {
+  .scroll-top {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    left: 1.1rem;
+    width: 40px;
+    height: 40px;
+  }
+}

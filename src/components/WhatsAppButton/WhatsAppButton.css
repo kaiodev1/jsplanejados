@@ -1,0 +1,39 @@
+.whatsapp-fab {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--blue-900);
+  border: 1px solid var(--gold-500);
+  color: var(--gold-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 32px -14px rgba(6, 15, 38, 0.55);
+  z-index: 80;
+  transition: transform var(--duration-fast) var(--ease-premium),
+    background var(--duration-fast) var(--ease-premium),
+    color var(--duration-fast) var(--ease-premium);
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-3px);
+  background: var(--gold-500);
+  color: var(--blue-950);
+}
+
+.whatsapp-fab svg {
+  width: 25px;
+  height: 25px;
+}
+
+@media (max-width: 720px) {
+  /* Em telas pequenas a barra inferior fixa (MobileBar) já oferece o
+     atalho de WhatsApp, então o botão flutuante é ocultado para evitar
+     duplicidade de elementos fixos na tela. */
+  .whatsapp-fab {
+    display: none;
+  }
+}
