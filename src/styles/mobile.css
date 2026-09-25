@@ -1,0 +1,92 @@
+/* Ajustes compartilhados para telas pequenas, após os estilos dos componentes. */
+@media (max-width: 720px) {
+  :root {
+    --container-padding: clamp(1rem, 5vw, 1.75rem);
+    --space-lg: 2.5rem;
+    --space-xl: 4rem;
+    --space-2xl: 5rem;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding-inline: 1rem;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .btn svg { flex-shrink: 0; }
+
+  .section-title,
+  .final-cta__title { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+
+  .section-text { font-size: 1rem; }
+
+  .hero {
+    min-height: calc(100svh - 4.6rem);
+    align-items: center;
+  }
+
+  .hero__content { padding-block: 7rem 2.5rem; }
+  .hero__title { font-size: clamp(2rem, 8.5vw, 3rem); }
+  .hero__kicker { font-size: 0.75rem; }
+  .hero__kicker-line { width: 22px; flex-shrink: 0; }
+  .hero__actions { flex-direction: column; gap: 0.75rem; margin-bottom: 0; }
+  .hero__tags { display: none; }
+
+  .intro__grid,
+  .about__grid { gap: 1.75rem; }
+  .intro__media,
+  .about__media { aspect-ratio: 4 / 3; }
+
+  .portfolio__filters { gap: 0.5rem 1rem; }
+  .portfolio__filter { min-height: 44px; padding: 0.5rem 0.25rem; }
+  .portfolio__grid { gap: 1rem; }
+  .portfolio__item-info { padding: 1rem; }
+  .portfolio__item-title { font-size: 1.15rem; }
+
+  .contact__grid > *,
+  .contact__field,
+  .site-footer__grid > * { min-width: 0; }
+  .contact__field input,
+  .contact__field select,
+  .contact__field textarea { min-width: 0; width: 100%; font-size: 16px; }
+  .contact__details span,
+  .site-footer__contact { overflow-wrap: anywhere; }
+  .contact__form > p { font-size: 0.875rem; color: var(--color-text-secondary); }
+
+  .process__timeline { margin-top: 2rem; }
+  .process-step h3,
+  .process-step p { padding-left: 0.75rem; }
+
+  .testimonials__slider {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .testimonials__card { grid-column: 1 / -1; grid-row: 1; min-width: 0; width: 100%; }
+  .testimonials__nav { grid-row: 2; width: 44px; height: 44px; }
+  .testimonials__nav:first-child { justify-self: end; }
+  .testimonials__nav:last-child { justify-self: start; }
+  .testimonials__quote { font-size: 1.15rem; }
+  .site-footer__logo-link img { width: 52px; height: 52px; flex-shrink: 0; }
+  .site-footer__social a { width: 44px; height: 44px; }
+  .site-footer__column a { display: inline-block; padding-block: 0.35rem; }
+
+  .portfolio__lightbox { padding: 4.5rem 1rem 5rem; }
+  .portfolio__lightbox-nav { top: auto; bottom: 1rem; transform: none; }
+  .portfolio__lightbox-figure img { max-height: 60svh; }
+}
+
+@media (max-width: 560px) {
+  .environments__grid,
+  .portfolio__grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .portfolio__grid { grid-auto-rows: auto; }
+  .portfolio__item:nth-child(n) { grid-column: 1; grid-row: auto; aspect-ratio: 4 / 3; }
+  .env-card { aspect-ratio: 4 / 3; }
+  .env-card__content { padding: 1.25rem; }
+  .env-card__content h3 { font-size: 1.3rem; }
+  .env-card__content p { max-width: 32ch; }
+  .site-footer__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .site-footer__brand { grid-column: 1; }
+}

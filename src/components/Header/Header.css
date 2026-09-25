@@ -125,13 +125,43 @@
 }
 
 @media (max-width: 960px) {
+  .site-header,
+  .site-header--scrolled {
+    padding-block: 0.65rem;
+    background: var(--blue-950);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: var(--color-border-dark);
+  }
+
+  .site-header__inner {
+    position: relative;
+    z-index: 100;
+    gap: 0.75rem;
+  }
+
+  .site-header__logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    border: 1px solid var(--gold-400);
+  }
+
+  .site-header__brand-text {
+    font-size: clamp(1rem, 4vw, 1.2rem);
+  }
+
   .site-header__nav,
-  .site-header__cta {
+  .site-header .site-header__cta {
     display: none;
   }
 
   .site-header__toggle {
-    display: block;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
   }
 
   .site-header__mobile {
@@ -140,23 +170,28 @@
     top: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: var(--space-lg);
-    padding: var(--space-xl) var(--space-md);
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: 6rem var(--container-padding) calc(2rem + env(safe-area-inset-bottom, 0px));
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
     background: var(--blue-950);
     transform: translateX(100%);
-    transition: transform var(--duration-base) var(--ease-premium);
+    transition: transform var(--duration-base) var(--ease-premium), visibility var(--duration-base);
     z-index: 99;
   }
 
   .site-header__mobile.is-open {
+    visibility: visible;
     transform: translateX(0);
   }
 
   .site-header__mobile ul {
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    gap: 0.35rem;
   }
 
   .site-header__mobile li {
@@ -172,13 +207,21 @@
   }
 
   .site-header__mobile a {
+    display: block;
+    padding-block: 0.55rem;
     font-family: var(--font-display);
-    font-size: 1.9rem;
+    font-size: 1.5rem;
     color: var(--color-white);
     font-weight: 600;
   }
 
   .site-header__mobile .btn {
-    width: fit-content;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--blue-950);
+    padding: 0.95rem 1rem;
   }
 }

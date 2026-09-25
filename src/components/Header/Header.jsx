@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { useScrolled } from "../../hooks/useScrolled";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
@@ -22,10 +22,30 @@ export default function Header() {
 
   const handleNavClick = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 961px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [menuOpen]);
+
   return (
     <header className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}>
       <div className="container site-header__inner">
-        <a href="#inicio" className="site-header__brand" aria-label={`${siteConfig.company} — início`}>
+        <a href="#inicio" onClick={handleNavClick} className="site-header__brand" aria-label={`${siteConfig.company} — início`}>
           <img src={logo} alt={`${siteConfig.company} — logotipo`} className="site-header__logo" />
           <span className="site-header__brand-text">
             JS <em>Planejados</em>
@@ -58,13 +78,14 @@ export default function Header() {
           className="site-header__toggle"
           aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((v) => !v)}
         >
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </div>
 
-      <div className={`site-header__mobile ${menuOpen ? "is-open" : ""}`}>
+      <div id="mobile-navigation" aria-hidden={!menuOpen} inert={menuOpen ? undefined : ""} className={`site-header__mobile ${menuOpen ? "is-open" : ""}`}>
         <nav aria-label="Navegação mobile">
           <ul>
             {navLinks.map((link, i) => (
