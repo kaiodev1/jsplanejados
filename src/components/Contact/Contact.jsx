@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Send, CheckCircle2, Phone, Mail, MapPin } from "lucide-react";
+import { Send, Phone, Mail, MapPin } from "lucide-react";
 import { siteConfig, getWhatsAppLink } from "../../config/siteConfig";
 import { useReveal } from "../../hooks/useReveal";
 import "./Contact.css";
@@ -28,7 +28,6 @@ const initialForm = {
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | submitting | success
   const [formRef, formVisible] = useReveal();
 
   const handleChange = (field) => (e) => {
@@ -52,14 +51,18 @@ export default function Contact() {
     e.preventDefault();
     if (!validate()) return;
 
-    setStatus("submitting");
+    const message = [
+      "Olá! Gostaria de solicitar um orçamento para móveis planejados.",
+      "",
+      `Nome: ${form.name.trim()}`,
+      `WhatsApp: ${form.whatsapp.trim()}`,
+      ...(form.email.trim() ? [`E-mail: ${form.email.trim()}`] : []),
+      ...(form.city.trim() ? [`Cidade: ${form.city.trim()}`] : []),
+      `Ambiente: ${form.environment}`,
+      ...(form.message.trim() ? ["", `Mensagem: ${form.message.trim()}`] : []),
+    ].join("\n");
 
-    // Ponto de integração: conectar aqui com Supabase, EmailJS, Formspree
-    // ou uma API própria. Por ora, o formulário simula o envio.
-    window.setTimeout(() => {
-      setStatus("success");
-      setForm(initialForm);
-    }, 900);
+    window.location.assign(getWhatsAppLink(message));
   };
 
   return (
@@ -112,13 +115,6 @@ export default function Contact() {
             onSubmit={handleSubmit}
             noValidate
           >
-            {status === "success" ? (
-              <div className="contact__success" role="status">
-                <CheckCircle2 aria-hidden="true" />
-                <h3>Recebemos sua solicitação.</h3>
-                <p>Em breve nossa equipe entrará em contato com você.</p>
-              </div>
-            ) : (
               <>
                 <div className="contact__field">
                   <label htmlFor="name">Nome</label>
@@ -224,12 +220,12 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn btn-primary contact__submit" disabled={status === "submitting"}>
-                  {status === "submitting" ? "Enviando..." : "Solicitar meu orçamento"}
+                <p>Ao continuar, o WhatsApp será aberto com seus dados. Confirme o envio da mensagem por lá.</p>
+                <button type="submit" className="btn btn-primary contact__submit">
+                  Solicitar orçamento pelo WhatsApp
                   <Send aria-hidden="true" />
                 </button>
               </>
-            )}
           </form>
         </div>
       </div>

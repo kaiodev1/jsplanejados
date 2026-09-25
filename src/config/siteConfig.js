@@ -4,12 +4,12 @@ export const siteConfig = {
   responsible: "Jailton Santos",
 
   // Preencha com os dados reais antes de publicar.
-  whatsapp: "", // formato: 5579999999999
-  phone: "",
-  email: "",
-  instagram: "", // ex: https://instagram.com/jsplanejados
+  whatsapp: "5579999580727", // formato: 5579999999999
+  phone: "+55 (79) 99958-0727",
+  email: "jbritoleite291@gmail.com",
+  instagram: "https://www.instagram.com/jailtonsantosmoveis/", // ex: https://instagram.com/jsplanejados
   address: "",
-  city: "",
+  city: " Aracaju",
 
   whatsappMessage:
     "Olá! Conheci a JS Planejados pelo site e gostaria de solicitar um orçamento para móveis planejados.",

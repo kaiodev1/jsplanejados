@@ -173,6 +173,8 @@
   .portfolio__item:hover .portfolio__item-icon,
   .portfolio__item:hover .portfolio__item-info {
     opacity: 1;
+  }
+  .portfolio__item:hover .portfolio__item-icon {
     transform: translate(-50%, -50%) scale(1);
   }
   .portfolio__item:hover .portfolio__item-info {
