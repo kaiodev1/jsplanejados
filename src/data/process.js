@@ -7,7 +7,7 @@ export const processSteps = [
   {
     number: "02",
     title: "Planejamento",
-    description: "Estudamos medidas, organização e possibilidades do espaço.",
+    description: "Fazemos uma visita, estudamos medidas, organização e possibilidades do espaço.",
   },
   {
     number: "03",
