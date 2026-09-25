@@ -1,15 +1,15 @@
 :root {
   /* ---- Azul institucional (identidade principal) ---- */
-  --blue-950: #060f26;
-  --blue-900: #0b1a3a;
-  --blue-800: #122a57;
+  --blue-950: #040b1c;
+  --blue-900: #08142e;
+  --blue-800: #0e2247;
   --blue-700: #1b3a72;
   --blue-600: #274a86;
 
   /* ---- Branco / respiro ---- */
   --white: #ffffff;
-  --off-white: #f8f6f2;
-  --soft-white: #f1efe9;
+  --off-white: #e3dfd7;
+  --soft-white: #d8d3c9;
 
   /* ---- Dourado (assinatura, uso moderado) ---- */
   --gold-600: #a9822e;
@@ -28,14 +28,14 @@
 
   --color-white: var(--white);
   --color-background: var(--off-white);
-  --color-surface: var(--white);
+  --color-surface: #ede9e2;
 
   --color-text: #12162a;
-  --color-text-secondary: #5c6274;
+  --color-text-secondary: #4e5465;
   --color-text-on-dark: #f4f2ec;
   --color-text-on-dark-secondary: #b9c0d4;
 
-  --color-border: #e6e2d8;
+  --color-border: #c9c3b8;
   --color-border-dark: rgba(244, 242, 236, 0.16);
 
   /* ---- Tipografia ---- */
