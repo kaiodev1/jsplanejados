@@ -4,6 +4,30 @@ import { portfolioFilters, portfolioProjects } from "../../data/portfolio";
 import { useReveal } from "../../hooks/useReveal";
 import "./Portfolio.css";
 
+function PortfolioCard({ project, onOpen }) {
+  const [ref, visible] = useReveal();
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={`portfolio__item portfolio__item--${project.size} ${visible ? "is-visible" : ""}`}
+      onClick={() => onOpen(project.id)}
+      aria-label={`Ver detalhes do projeto ${project.title}`}
+    >
+      <img src={project.image} alt={`Projeto ${project.title}`} loading="lazy" />
+      <span className="portfolio__item-overlay" />
+      <span className="portfolio__item-icon" aria-hidden="true">
+        <Maximize2 />
+      </span>
+      <span className="portfolio__item-info">
+        <span className="portfolio__item-category">{project.categoryLabel}</span>
+        <span className="portfolio__item-title">{project.title}</span>
+      </span>
+    </button>
+  );
+}
+
 export default function Portfolio() {
   const [activeFilter, setActiveFilter] = useState("todos");
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -61,23 +85,11 @@ export default function Portfolio() {
 
         <div className="portfolio__grid">
           {filtered.map((project) => (
-            <button
-              type="button"
+            <PortfolioCard
               key={project.id}
-              className={`portfolio__item portfolio__item--${project.size}`}
-              onClick={() => openLightbox(project.id)}
-              aria-label={`Ver detalhes do projeto ${project.title}`}
-            >
-              <img src={project.image} alt={`Projeto ${project.title}`} loading="lazy" />
-              <span className="portfolio__item-overlay" />
-              <span className="portfolio__item-icon" aria-hidden="true">
-                <Maximize2 />
-              </span>
-              <span className="portfolio__item-info">
-                <span className="portfolio__item-category">{project.categoryLabel}</span>
-                <span className="portfolio__item-title">{project.title}</span>
-              </span>
-            </button>
+              project={project}
+              onOpen={openLightbox}
+            />
           ))}
         </div>
       </div>

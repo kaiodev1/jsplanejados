@@ -201,6 +201,45 @@
   }
 }
 
+/* Em telas de toque, os efeitos aparecem durante a rolagem. */
+@media (hover: none) {
+  .portfolio__item .portfolio__item-overlay,
+  .portfolio__item .portfolio__item-info {
+    opacity: 0;
+  }
+
+  .portfolio__item .portfolio__item-info {
+    transform: translateY(10px);
+  }
+
+  .portfolio__item.is-visible img {
+    transform: scale(1.06);
+  }
+
+  .portfolio__item.is-visible .portfolio__item-overlay,
+  .portfolio__item.is-visible .portfolio__item-info,
+  .portfolio__item.is-visible .portfolio__item-icon {
+    opacity: 1;
+  }
+
+  .portfolio__item.is-visible .portfolio__item-info {
+    transform: translateY(0);
+  }
+
+  .portfolio__item.is-visible .portfolio__item-icon {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio__item img,
+  .portfolio__item-overlay,
+  .portfolio__item-info,
+  .portfolio__item-icon {
+    transition: none;
+  }
+}
+
 /* ---- Lightbox ---- */
 .portfolio__lightbox {
   position: fixed;
